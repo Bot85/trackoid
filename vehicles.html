@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Trackoid - Vehicles</title>
+    <link rel="shortcut icon" href="t.png" type="image/x-icon">
+
+    <!-- Montserrat Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+    
+    <!-- Leaflet JavaScript -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script>
+      // Initialize and add the map
+      function initMap() {
+          const map = L.map('map').setView([0, 0], 2);
+
+          // Add the OpenStreetMap tiles
+          L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+              attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          }).addTo(map);
+
+          // Sample data for vehicles
+          const vehicles = [
+              { id: 'V001', lat: 19.0760, lng: 72.8777, subscriptionExpire: '2025-05-01', needsMaintenance: false },
+              { id: 'V002', lat: 18.5204, lng: 73.8567, subscriptionExpire: '2025-04-15', needsMaintenance: true },
+              { id: 'V003', lat: 28.7041, lng: 77.1025, subscriptionExpire: '2025-06-20', needsMaintenance: false },
+              { id: 'V004', lat: 12.9716, lng: 77.5946, subscriptionExpire: '2025-03-30', needsMaintenance: false },
+              { id: 'V005', lat: 13.0827, lng: 80.2707, subscriptionExpire: '2025-04-05', needsMaintenance: true },
+              { id: 'V006', lat: 22.5726, lng: 88.3639, subscriptionExpire: '2025-05-15', needsMaintenance: false },
+              { id: 'V007', lat: 17.3850, lng: 78.4867, subscriptionExpire: '2025-07-01', needsMaintenance: false },
+              { id: 'V008', lat: 23.0225, lng: 72.5714, subscriptionExpire: '2025-08-10', needsMaintenance: true }
+          ];
+
+          vehicles.forEach(vehicle => {
+              // Add a marker for each vehicle
+              const marker = L.marker([vehicle.lat, vehicle.lng]).addTo(map);
+              marker.bindPopup(`Vehicle ID: ${vehicle.id}<br>Subscription Expires: ${vehicle.subscriptionExpire}`);
+          });
+
+          // Function to check and alert for maintenance every 30 minutes
+          function checkMaintenance() {
+              vehicles.forEach(vehicle => {
+                  if (vehicle.needsMaintenance) {
+                      alert(`Vehicle ${vehicle.id} needs maintenance!`);
+                  }
+              });
+          }
+
+          // Set interval to check for maintenance every 30 minutes (1800000 milliseconds)
+          setInterval(checkMaintenance, 1800000);
+      }
+
+      // Redirect to dashboard when "Trackoid" is clicked
+      document.addEventListener('DOMContentLoaded', function() {
+          document.getElementById('trackoid-brand').addEventListener('click', function() {
+              window.location.href = 'dashboard.html';     // Replace 'dashboard.html' with the actual path to your dashboard page
+          });
+      });
+    </script>
+    <style>
+      #map {
+          height: 70vh;  /*Responsive height */
+          width: 100%;   /* Full width */
+      }
+      html, body {
+          height: 100%;
+          margin: 0;
+          padding: 0;
+      }
+      .main-container {
+          height: calc(100% - 56px); /* Adjust height based on header size */
+      }
+      .container {
+          max-width: 800px;
+          margin: 20px auto;
+          padding: 20px;
+          background-color: #fff;
+          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+          border-radius: 8px;
+      }
+      .vehicle-info {
+          margin-top: 20px;
+      }
+      .vehicle-info p {
+          margin: 10px 0;
+          color: #333;
+      }
+    </style>
+</head>
+<body onload="initMap()">
+    <div class="grid-container">
+
+      <!-- Header -->
+      <header class="header">
+        <div class="menu-icon" onclick="openSidebar()">
+          <span class="material-icons-outlined">menu</span>
+        </div>
+        <div class="header-left">
+          <span class="material-icons-outlined">search</span>
+        </div>
+        <div class="header-right">
+          <span class="material-icons-outlined">notifications</span>
+          <span class="material-icons-outlined">email</span>
+          <span class="material-icons-outlined">account_circle</span>
+        </div>
+      </header>
+      <!-- End Header -->
+
+      <!-- Sidebar -->
+      <aside id="sidebar">
+        <div class="sidebar-title">
+          <div class="sidebar-brand" id="trackoid-brand">
+            <span class="material-icons-outlined">location_on</span> Trackoid
+          </div>
+          <span class="material-icons-outlined" onclick="closeSidebar()">close</span>
+        </div>
+
+        <ul class="sidebar-list">
+          <li class="sidebar-list-item">
+            <a href="user_detail.html" target="_self">
+                <span class="material-icons-outlined">person</span> User detail
+            </a>
+          </li>
+          <li class="sidebar-list-item">
+            <a href="geofence.html" target="_self">
+              <span class="material-icons-outlined">share_location</span> Geofence
+            </a>
+          </li>
+          <li class="sidebar-list-item">
+            <a href="vehicles.html" target="_self">
+              <span class="material-icons-outlined">local_shipping</span> Vehicles
+            </a>
+          </li>
+          <li class="sidebar-list-item">
+            <a href="#" target="_blank">
+              <span class="material-icons-outlined">support_agent</span> Support
+            </a>
+          </li>
+          <li class="sidebar-list-item">
+            <a href="#" target="_blank">
+              <span class="material-icons-outlined">poll</span> Reports
+            </a>
+          </li>
+          <li class="sidebar-list-item">
+            <a href="#" target="_blank">
+              <span class="material-icons-outlined">settings</span> Settings
+            </a>
+          </li>
+        </ul>
+      </aside>
+      <!-- End Sidebar -->
+
+      <!-- Main -->
+      <main class="main-container">
+        <div class="main-title">
+          <h2>Vehicles</h2>
+        </div>
+        <div class="container">
+            <div id="map"></div>
+            <div class="vehicle-info">
+                <h3>Vehicle Information</h3>
+                <p>Number of Vehicles: 8</p>
+                <p>See the map for current vehicle locations and subscription information.</p>
+            </div>
+        </div>
+      </main>
+     
+    </div>
+
+    <!-- Scripts -->
+    <!-- ApexCharts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.5/apexcharts.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/scripts.js"></script>
+  </body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Geofence</title>
+    <link rel="shortcut icon" href="t.png" type="image/x-icon">
+    
+    <!-- Montserrat Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+    
+    <!-- Leaflet JavaScript -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script>
+      // Initialize and add the map
+      function initMap() {
+          const map = L.map('map').setView([19.24, 72.85], 13);
+
+          // Add the OpenStreetMap tiles
+          L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+              attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          }).addTo(map);
+
+          // Geofence form submission handler
+          function handleFormSubmit(event) {
+              event.preventDefault();
+              const geofenceName = document.getElementById("geofenceName").value;
+              const geofenceType = document.querySelector('input[name="geofenceType"]:checked').value;
+              const radius = document.getElementById("radius").value;
+
+              if (geofenceType === 'circle') {
+                  // Add a circular geofence
+                  const circle = L.circle(map.getCenter(), { radius: radius * 1000 }).addTo(map);
+                  circle.bindPopup(`Geofence: ${geofenceName}`).openPopup();
+              } else {
+                  // Add a polygon geofence (example with sample coordinates)
+                  const polygon = L.polygon([
+                      [19.24, 72.85],
+                      [19.25, 72.86],
+                      [19.26, 72.85]
+                  ]).addTo(map);
+                  polygon.bindPopup(`Geofence: ${geofenceName}`).openPopup();
+              }
+          }
+
+          // Attach the form submission handler
+          document.getElementById('geofenceForm').addEventListener('submit', handleFormSubmit);
+      }
+    </script>
+    <style>
+      #map {
+          height: 70vh;  /* Responsive height */
+          width: 100%;   /* Full width */
+      }
+      .container {
+          max-width: 800px;
+          margin: 20px auto;
+          padding: 20px;
+          background-color: #fff;
+          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+          border-radius: 8px;
+      }
+      .geofence-form {
+          display: flex;
+          flex-direction: column;
+      }
+      .geofence-form label {
+          margin: 10px 0 5px;
+      }
+      .geofence-form input[type="text"], .geofence-form input[type="number"] {
+          padding: 10px;
+          border: 1px solid #ccc;
+          border-radius: 4px;
+          margin-bottom: 10px;
+      }
+      .geofence-form input[type="submit"] {
+          padding: 10px;
+          background-color: #007bff;
+          color: #fff;
+          border: none;
+          border-radius: 4px;
+          cursor: pointer;
+          transition: background-color 0.3s;
+      }
+      .geofence-form input[type="submit"]:hover {
+          background-color: #0056b3;
+      }
+    </style>
+</head>
+<body onload="initMap()">
+    <div class="container">
+        <h1>Geofence</h1>
+        <form id="geofenceForm" class="geofence-form">
+            <label for="geofenceName">Geofence Name:</label>
+            <input type="text" id="geofenceName" name="geofenceName" required>
+
+            <label for="geofenceType">Geofence Type:</label>
+            <input type="radio" id="circle" name="geofenceType" value="circle" checked>
+            <label for="circle">Circle</label>
+            <input type="radio" id="polygon" name="geofenceType" value="polygon">
+            <label for="polygon">Polygon</label>
+
+            <label for="radius">Radius (Km):</label>
+            <input type="number" id="radius" name="radius" min="1" required>
+
+            <input type="submit" value="Add Geofence">
+        </form>
+        <div id="map"></div>
+    </div>
+</body>
+</html>

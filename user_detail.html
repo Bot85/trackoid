@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>User Details</title>
+    <link rel="shortcut icon" href="t.png" type="image/x-icon">
+    
+    <!-- Montserrat Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+        function loadUserDetails() {
+            // Sample data for subscribed users, replace with actual data source
+            const subscribedUsers = [
+                { name: 'John Doe', email: 'john@example.com', subscriptionDate: '2025-02-28' },
+                
+            ];
+
+            const userDetails = document.getElementById('userDetails');
+            userDetails.innerHTML = '<h3>Subscribed Users</h3>';
+            subscribedUsers.forEach(user => {
+                userDetails.innerHTML += `
+                    <div class="user-card">
+                        <p><strong>Name:</strong> ${user.name}</p>
+                        <p><strong>Email:</strong> ${user.email}</p>
+                        <p><strong>Subscription Date:</strong> ${user.subscriptionDate}</p>
+                    </div>
+                `;
+            });
+        }
+    </script>
+    <link rel="stylesheet" href="ustyle.css"
+</head>
+<body onload="loadUserDetails()">
+    <div class="container">
+        <h1>User Detail</h1>
+        <div id="userDetails"></div>
+    </div>
+</body>
+</html>

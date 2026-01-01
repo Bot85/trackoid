@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trackoid Sign Up</title>
+    <style>
+        body {
+            background-color:#263043;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .signup-container {
+            background-color: #f2f2f2;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .signup-container h1 {
+            color: teal;
+        }
+        .signup-container input[type="text"],
+        .signup-container input[type="password"],
+        .signup-container input[type="email"] {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .signup-container button {
+            background-color: teal;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+        }
+        .signup-container button:hover {
+            background-color: #006666;
+        }
+        .signup-container .login-link {
+            margin-top: 10px;
+            display: block;
+        }
+        .signup-container .login-link a {
+            color: teal;
+            text-decoration: none;
+        }
+        .signup-container .login-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="signup-container">
+        <h1>Trackoid</h1>
+        <h2>Create your account</h2>
+        <input type="text" placeholder="Full Name">
+        <input type="email" placeholder="E-mail address">
+        <input type="password" placeholder="Password">
+        <button>Sign Up</button>
+        <div class="login-link">
+            Already have an account? <a href="#">Log In</a>
+        </div>
+    </div>
+</body>
+</html>
